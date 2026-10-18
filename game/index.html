@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operação Raptor — diário de bordo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #DCEBF2; --paper: #F7FBFD; --ink: #1B2A4A; --ink-soft: #4A5A78;
+  --signal: #E8961E; --stamp: #C8372D; --kid: #2E7D6B; --art: #7A4FB5; --line: #B7CEDA;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sky: #0F1A2E; --paper: #16243D; --ink: #E3EEF5; --ink-soft: #9DB0C8;
+    --signal: #F2AE45; --stamp: #F06B5F; --kid: #5CC2A6; --art: #B89AE8; --line: #2C4060;
+  }
+}
+:root[data-theme="dark"] {
+  --sky: #0F1A2E; --paper: #16243D; --ink: #E3EEF5; --ink-soft: #9DB0C8;
+  --signal: #F2AE45; --stamp: #F06B5F; --kid: #5CC2A6; --art: #B89AE8; --line: #2C4060;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px); }
+body {
+  margin: 0; background: var(--sky); color: var(--ink);
+  font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.0625rem; line-height: 1.55;
+}
+h1, h2, h3 { font-family: "Bungee", "Arial Black", Impact, sans-serif; font-weight: 400; line-height: 1.1; margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+
+header.hero { padding: 3rem 0 1.5rem; }
+.hero h1 { font-size: clamp(2.4rem, 9vw, 4.2rem); letter-spacing: .01em; }
+.hero p { max-width: 62ch; color: var(--ink-soft); margin: .9rem 0 0; }
+.crew { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.5rem; }
+.crew label { display: flex; flex-direction: column; font-size: .85rem; color: var(--ink-soft); gap: .2rem; }
+.crew input {
+  font: inherit; font-size: 1.05rem; color: var(--ink); background: var(--paper);
+  border: 2px solid var(--line); border-radius: 6px; padding: .4rem .6rem; width: 13rem; max-width: 100%;
+}
+.crew input:focus-visible { outline: 3px solid var(--signal); outline-offset: 1px; }
+
+.route {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--sky); padding: .8rem 0; border-bottom: 2px dashed var(--line);
+}
+.route .wrap { display: flex; align-items: center; gap: 1rem; }
+.track { position: relative; flex: 1; height: 28px; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px dotted var(--line); }
+.track .flown { position: absolute; left: 0; top: calc(50% - 1.5px); height: 3px; background: var(--signal); transition: width .5s ease; }
+.track .plane { position: absolute; top: 50%; transform: translate(-50%, -50%) rotate(90deg); width: 26px; height: 26px; transition: left .5s ease; color: var(--ink); }
+.count { font-family: "Bungee", "Arial Black", sans-serif; font-size: .95rem; white-space: nowrap; }
+
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1.5rem 0 0; font-size: .95rem; color: var(--ink-soft); }
+.legend span::before { content: ""; display: inline-block; width: .8rem; height: .8rem; margin-right: .45rem; vertical-align: -1px; }
+.legend .l-dad::before { background: var(--ink); border-radius: 2px; }
+.legend .l-kid::before { background: var(--kid); border-radius: 50%; }
+.legend .l-art::before { background: var(--art); transform: rotate(45deg) scale(.85); }
+
+section.mission {
+  position: relative; background: var(--paper); margin: 1.75rem 0; padding: 1.5rem 1.5rem 1.25rem;
+  border-left: 6px solid var(--ink); border-radius: 4px 10px 10px 4px;
+}
+.mission .num { font-family: "Bungee", sans-serif; color: var(--signal); font-size: 1rem; }
+.mission h2 { font-size: clamp(1.4rem, 5vw, 1.9rem); margin: .2rem 0 .5rem; padding-right: 7rem; }
+.mission .goal { margin: 0 0 1rem; color: var(--ink-soft); max-width: 70ch; }
+.mission .goal strong { color: var(--ink); }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 1.75rem; }
+@media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+.cols h3 { font-size: .95rem; margin-bottom: .5rem; }
+.dad h3 { color: var(--ink); } .kid h3 { color: var(--kid); } .art h3 { color: var(--art); }
+ul.tasks { list-style: none; margin: 0; padding: 0; }
+ul.tasks li { margin: 0 0 .55rem; }
+ul.tasks label { display: grid; grid-template-columns: 1.4rem 1fr; gap: .55rem; cursor: pointer; align-items: start; }
+ul.tasks input {
+  appearance: none; -webkit-appearance: none; width: 1.25rem; height: 1.25rem; margin: .2rem 0 0;
+  border: 2px solid var(--ink-soft); border-radius: 4px; background: transparent; cursor: pointer; display: grid; place-items: center;
+}
+.kid ul.tasks input { border-color: var(--kid); border-radius: 50%; }
+.art ul.tasks input { border-color: var(--art); border-radius: 2px; transform: rotate(45deg) scale(.85); }
+ul.tasks input:checked { background: var(--ink); border-color: var(--ink); }
+.kid ul.tasks input:checked { background: var(--kid); border-color: var(--kid); }
+.art ul.tasks input:checked { background: var(--art); border-color: var(--art); }
+.dad ul.tasks input:checked::after, .kid ul.tasks input:checked::after {
+  content: ""; width: .35rem; height: .65rem; border: solid var(--paper); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg);
+}
+.art ul.tasks input:checked::after { content: ""; width: .4rem; height: .4rem; background: var(--paper); }
+ul.tasks input:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+ul.tasks input:checked + span { color: var(--ink-soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+.kid ul.tasks span { font-size: 1.2rem; line-height: 1.45; }
+
+.stamp {
+  position: absolute; top: 1rem; right: 1rem; pointer-events: none;
+  font-family: "Bungee", sans-serif; font-size: 1.35rem; color: var(--stamp);
+  border: 4px double var(--stamp); border-radius: 6px; padding: .15rem .6rem;
+  transform: rotate(-12deg) scale(1.6); opacity: 0;
+}
+section.cleared .stamp { opacity: .85; transform: rotate(-12deg) scale(1); transition: transform .25s cubic-bezier(.2,1.6,.4,1), opacity .15s; }
+section.cleared { border-left-color: var(--stamp); }
+@media (prefers-reduced-motion: reduce) {
+  section.cleared .stamp, .track .flown, .track .plane { transition: none; }
+}
+
+.extra { margin: 3rem 0; }
+.extra h2 { font-size: clamp(1.5rem, 5vw, 2rem); margin-bottom: .75rem; }
+.extra > p { color: var(--ink-soft); max-width: 62ch; }
+.ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.idea { background: var(--paper); padding: 1rem 1.1rem; border-radius: 8px; border-top: 4px solid var(--kid); }
+.idea.pair { border-top-color: var(--art); }
+.idea.codex { border-top-color: var(--signal); }
+.idea h3 { font-family: "Atkinson Hyperlegible", sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: .3rem; }
+.idea p { margin: 0; font-size: .97rem; }
+code { font-size: .9em; background: var(--sky); padding: .05rem .3rem; border-radius: 3px; }
+
+footer { padding: 2rem 0 3rem; color: var(--ink-soft); font-size: .9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+footer button { font: inherit; color: var(--stamp); background: none; border: 2px solid var(--stamp); border-radius: 6px; padding: .35rem .8rem; cursor: pointer; }
+footer button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <h1>Operação Raptor</h1>
+  <p>O nosso jogo de aviões visto de cima, feito em Godot, uma missão de cada vez. Cada missão acaba com algo que dá para jogar. Cada um tem a sua parte: o comandante inventa e decide, a artista dá-lhe cor e música, o pai monta tudo.</p>
+  <div class="crew">
+    <label>Nome de código do comandante <input id="callsign" placeholder="ex.: Relâmpago" maxlength="24"></label>
+    <label>Nome de código da artista <input id="artname" placeholder="ex.: Pixel" maxlength="24"></label>
+    <label>Nome da nossa nave <input id="shipname" placeholder="ex.: Falcão Trovão" maxlength="24"></label>
+  </div>
+  <div class="legend">
+    <span class="l-dad">Engenheiro-chefe (pai + Codex)</span>
+    <span class="l-kid">Comandante (inventa e decide)</span>
+    <span class="l-art">Artista (desenho e música)</span>
+  </div>
+</div></header>
+
+<div class="route" aria-live="polite"><div class="wrap">
+  <div class="track" aria-hidden="true">
+    <div class="flown"></div>
+    <svg class="plane" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.7 0 1.2 1.2 1.2 3v4.6l8.3 4.9v2l-8.3-2.4v4.4l2.4 1.8v1.7L12 21l-3.6 1v-1.7l2.4-1.8v-4.4L2.5 16.5v-2l8.3-4.9V5c0-1.8.5-3 1.2-3z"/></svg>
+  </div>
+  <div class="count" id="count">0 / 0</div>
+</div></div>
+
+<main class="wrap" id="missions"></main>
+
+<div class="wrap">
+  <section class="extra">
+    <h2>Trabalhar em equipa</h2>
+    <p>Cada um tem a sua área, e as melhores tarefas são as que precisam dos dois.</p>
+    <div class="ideas">
+      <div class="idea pair"><h3>Do papel para o ecrã</h3><p>O comandante desenha em papel; a artista transforma o desenho em pixel art no Pixelorama ou no Aseprite. A ideia é dele, o sprite é dela, e o jogo é dos dois.</p></div>
+      <div class="idea pair"><h3>Sons dele, música dela</h3><p>Ele grava os "piu" e "bum" com a boca; ela limpa-os no Audacity e compõe as músicas no BeepBox (beepbox.co). Para efeitos extra, o jsfxr gera sons retro no browser.</p></div>
+      <div class="idea pair"><h3>Uma paleta para tudo</h3><p>No início, a artista escolhe uma paleta pequena (por exemplo 16 cores, há muitas em lospec.com). Tudo o que ela desenha usa essas cores, e o jogo fica com um ar coerente mesmo com desenhos de dois artistas.</p></div>
+      <div class="idea"><h3>Ele lê as tarefas dele</h3><p>As tarefas do comandante têm frases curtas e um desenho ao lado. No início de cada sessão, ele lê em voz alta a próxima tarefa e marca a bolinha.</p></div>
+      <div class="idea"><h3>Ele escreve os nomes</h3><p>Nome do jogo, da nave, dos inimigos, das armas: ele escreve-os no caderno, e esses são os nomes que entram no jogo.</p></div>
+      <div class="idea"><h3>Botões em vez de código</h3><p>Valores de afinação em variáveis <code>@export</code> aparecem no Inspector do Godot. Qualquer um dos dois pode mudar a velocidade ou a vida dos inimigos sem tocar no código.</p></div>
+      <div class="idea"><h3>Créditos a sério</h3><p>No fim, um ecrã de créditos com o nome e o cargo de cada um. "Arte e música" e "Ideia e comando" no ecrã é uma grande recompensa.</p></div>
+      <div class="idea codex"><h3>Regras da casa para o Codex</h3><p>Um <code>AGENTS.md</code> no repositório: só GDScript, Godot 4, 360×640 vertical, pixel art com filtro Nearest, ações <code>move_*</code> e <code>fire</code>. Pedidos pequenos, um commit por missão.</p></div>
+      <div class="idea codex"><h3>Tu és os olhos do Codex</h3><p>O Codex edita os ficheiros mas não joga o jogo. Monta cenas no editor quando for mais rápido e cola de volta os erros do painel de output do Godot.</p></div>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <span>O progresso fica guardado só neste navegador.</span>
+  <button type="button" id="reset">Apagar todas as marcas</button>
+</footer>
+
+<script>
+const missions = [
+  { id: "m0", title: "Preparar o hangar",
+    goal: "Um projeto Godot vazio que abre e corre no Mac, e as ferramentas de arte prontas.",
+    dad: [
+      "Instalar o Godot 4 (versão normal, não .NET) e o Xcode",
+      "Criar o projeto e um repositório git, adicionar AGENTS.md para o Codex",
+      "Viewport 360×640 vertical, stretch mode canvas_items, aspect keep",
+      "Default Texture Filter em Nearest para a pixel art ficar nítida",
+      "Criar as ações de input: move_up, move_down, move_left, move_right, fire"
+    ],
+    kid: [
+      "✏️ Escreve o nome do jogo",
+      "🎨 Desenha a nossa nave",
+      "📒 Faz a capa do caderno"
+    ],
+    art: [
+      "Experimentar o Pixelorama (ou Aseprite) e o BeepBox",
+      "Escolher a paleta de cores do jogo",
+      "Desenhar o logótipo com o nome que o irmão escreveu"
+    ] },
+  { id: "m1", title: "A nave mexe-se",
+    goal: "Uma nave que voa pelo ecrã com teclado ou comando.",
+    dad: [
+      "Cena do jogador com sprite e script de movimento",
+      "Manter a nave dentro do ecrã",
+      "Toque: a nave segue o dedo, um pouco acima dele",
+      "Exportar a velocidade para o Inspector"
+    ],
+    kid: [
+      "🏎️ Muda a velocidade da nave",
+      "↪️ A nave inclina nas curvas? Sim ou não?"
+    ],
+    art: [
+      "Passar a nave do irmão a pixel art (32×32)",
+      "Animar a chama do motor em 2 ou 3 frames"
+    ] },
+  { id: "m2", title: "Piu piu",
+    goal: "A nave dispara sozinha.",
+    dad: [
+      "Cena da bala que sobe e desaparece fora do ecrã",
+      "Tiro automático com temporizador e cadência exportada"
+    ],
+    kid: [
+      "🔴 Escolhe a cor da bala",
+      "🎤 Grava o som piu",
+      "⚡ Muda a rapidez dos tiros"
+    ],
+    art: [
+      "Desenhar a bala e o clarão do tiro",
+      "Limpar e cortar o piu do irmão no Audacity"
+    ] },
+  { id: "m3", title: "Primeiro voo no iPad",
+    goal: "O jogo instalado no iPad, jogável com o dedo.",
+    dad: [
+      "Instalar os export templates de iOS e exportar para Xcode",
+      "Assinar com o Apple ID e instalar no iPad",
+      "Testar o toque e as safe areas no ecrã real"
+    ],
+    kid: [
+      "📱 Joga no iPad",
+      "🤔 Diz 3 coisas estranhas"
+    ],
+    art: [
+      "Ver se a arte se percebe bem no ecrã pequeno",
+      "Ajustar cores ou tamanhos que não se vejam bem"
+    ] },
+  { id: "m4", title: "O mundo anda",
+    goal: "O chão passa por baixo, com música a tocar.",
+    dad: [
+      "Fundo com scroll (camadas parallax ou um mapa alto em tiles)",
+      "Nuvens ou uma segunda camada a outra velocidade",
+      "Música em OGG com loop ativo"
+    ],
+    kid: [
+      "🗺️ Desenha o mapa: mar, deserto ou cidade",
+      "🔢 Escolhe a ordem dos níveis"
+    ],
+    art: [
+      "Desenhar os tiles do chão a partir do mapa do irmão",
+      "Compor a música do nível 1 no BeepBox"
+    ] },
+  { id: "m5", title: "Inimigos à vista",
+    goal: "Os inimigos chegam a voar em padrões.",
+    dad: [
+      "Cena do inimigo com vida e pontos",
+      "Padrões: a direito, em onda, a entrar de lado",
+      "Spawner a partir de nós marcadores no nível"
+    ],
+    kid: [
+      "👾 Desenha 3 inimigos",
+      "✏️ Escreve o nome de cada um",
+      "📍 Põe os inimigos no mapa",
+      "⭐ Quantos pontos vale cada um?"
+    ],
+    art: [
+      "Transformar os 3 inimigos do irmão em sprites",
+      "Uma pequena animação para cada um (hélice, luzes)"
+    ] },
+  { id: "m6", title: "Bum!",
+    goal: "As balas acertam e as coisas explodem.",
+    dad: [
+      "Áreas de colisão para balas, inimigos e jogador",
+      "Explosão com partículas e flash de impacto",
+      "Ecrã a tremer nas explosões grandes"
+    ],
+    kid: [
+      "🎤 Grava o som bum",
+      "📳 O ecrã treme pouco ou muito?",
+      "🐞 Encontra um bug"
+    ],
+    art: [
+      "Animar a explosão em 4 a 6 frames",
+      "Criar sons extra no jsfxr (impactos, motores)"
+    ] },
+  { id: "m7", title: "Escudos ativos",
+    goal: "Dá para perder, ver o ecrã de fim de jogo e recomeçar.",
+    dad: [
+      "Barra de escudo e pontuação no HUD (barras laterais em ecrãs largos)",
+      "Ecrã de fim de jogo com recomeçar",
+      "Os inimigos disparam de volta"
+    ],
+    kid: [
+      "✏️ Escreve a frase do fim do jogo",
+      "🎨 Desenha onde fica o escudo e os pontos"
+    ],
+    art: [
+      "Desenhar a barra de escudo e os ícones do HUD",
+      "Compor a música curta do fim do jogo"
+    ] },
+  { id: "m8", title: "A loja",
+    goal: "Ganhar dinheiro no nível e gastá-lo em melhorias entre níveis.",
+    dad: [
+      "Inimigos largam dinheiro",
+      "Ecrã de loja entre níveis com armas e escudos",
+      "Guardar dinheiro e melhorias entre sessões"
+    ],
+    kid: [
+      "✏️ Dá nome às armas",
+      "💰 Escolhe os preços",
+      "🎮 Joga: está fácil ou difícil?"
+    ],
+    art: [
+      "Desenhar o ícone de cada arma e a moeda",
+      "Compor a música da loja"
+    ] },
+  { id: "m9", title: "O chefe final",
+    goal: "Um chefe gigante no fim do nível 1.",
+    dad: [
+      "Chefe com barra de vida e 2 ou 3 fases de ataque",
+      "Ecrã de nível completo que leva à loja"
+    ],
+    kid: [
+      "🐉 Desenha o chefe",
+      "✏️ Escreve o nome do chefe",
+      "💥 Como ataca o chefe?"
+    ],
+    art: [
+      "Transformar o chefe do irmão num sprite grande",
+      "Compor a música do chefe, mais rápida e tensa"
+    ] },
+  { id: "m10", title: "Voar a dois",
+    goal: "Modo cooperativo: duas naves no ecrã, uma para cada um.",
+    dad: [
+      "Segundo jogador com um segundo comando no Mac",
+      "Decidir se o escudo e o dinheiro são partilhados"
+    ],
+    kid: [
+      "🎨 Escolhe a cor da nave da mana",
+      "🎮 Joga com a mana"
+    ],
+    art: [
+      "Desenhar a segunda nave",
+      "Jogar com o irmão e dizer o que mudar"
+    ] },
+  { id: "m11", title: "Dia da estreia",
+    goal: "No Mac e no iPhone, a mostrar à família.",
+    dad: [
+      "Exportar para macOS com ícone da app",
+      "Instalar no iPhone; TestFlight se tiveres a conta paga da Apple",
+      "Recorde guardado no dispositivo"
+    ],
+    kid: [
+      "🎨 Desenha o ecrã inicial",
+      "🏆 Desafia a família para um recorde"
+    ],
+    art: [
+      "Arte final do ecrã inicial e ícone da app",
+      "Música do ecrã inicial",
+      "Ecrã de créditos com o cargo de cada um"
+    ] },
+  { id: "m12", title: "Um dia: Switch 2",
+    goal: "Só se isto crescer para algo que queiram publicar.",
+    dad: [
+      "Pedir acesso de programador à Nintendo",
+      "Ver o W4 Consoles ou um estúdio de port",
+      "Garantir que o comando funciona bem em todo o lado"
+    ],
+    kid: [
+      "📒 Ideias para o jogo 2!"
+    ],
+    art: [
+      "Guardar ideias de arte e música para o jogo 2"
+    ] }
+];
+
+const KEY = "op-raptor-pt-v2";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+const main = document.getElementById("missions");
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+missions.forEach((m, i) => {
+  const sec = document.createElement("section");
+  sec.className = "mission"; sec.id = m.id;
+  const list = (items, who) => items.map((t, j) => {
+    const id = `${m.id}-${who}-${j}`;
+    return `<li><label><input type="checkbox" data-id="${id}" ${state[id] ? "checked" : ""}><span>${esc(t)}</span></label></li>`;
+  }).join("");
+  sec.innerHTML = `
+    <div class="stamp" aria-hidden="true">Cumprida!</div>
+    <div class="num">Missão ${i}</div>
+    <h2>${esc(m.title)}</h2>
+    <p class="goal"><strong>Está feita quando:</strong> ${esc(m.goal)}</p>
+    <div class="cols">
+      <div class="dad"><h3>Engenheiro-chefe</h3><ul class="tasks">${list(m.dad, "d")}</ul></div>
+      <div class="kid"><h3>Comandante</h3><ul class="tasks">${list(m.kid, "k")}</ul></div>
+      <div class="art"><h3>Artista</h3><ul class="tasks">${list(m.art, "a")}</ul></div>
+    </div>`;
+  main.appendChild(sec);
+});
+
+function refresh() {
+  const boxes = [...document.querySelectorAll("ul.tasks input")];
+  const done = boxes.filter(b => b.checked).length;
+  const pct = boxes.length ? done / boxes.length : 0;
+  document.getElementById("count").textContent = `${done} / ${boxes.length}`;
+  document.querySelector(".track .flown").style.width = (pct * 100) + "%";
+  document.querySelector(".track .plane").style.left = `calc(13px + ${pct} * (100% - 26px))`;
+  document.querySelectorAll("section.mission").forEach(sec => {
+    const b = [...sec.querySelectorAll("input")];
+    sec.classList.toggle("cleared", b.length > 0 && b.every(x => x.checked));
+  });
+}
+
+main.addEventListener("change", e => {
+  const id = e.target.dataset.id; if (!id) return;
+  if (e.target.checked) state[id] = true; else delete state[id];
+  save(); refresh();
+});
+
+["callsign", "artname", "shipname"].forEach(k => {
+  const el = document.getElementById(k);
+  el.value = state["_" + k] || "";
+  el.addEventListener("input", () => { state["_" + k] = el.value; save(); });
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("Apagar todas as marcas?")) return;
+  Object.keys(state).forEach(k => { if (!k.startsWith("_")) delete state[k]; });
+  document.querySelectorAll("ul.tasks input").forEach(b => b.checked = false);
+  save(); refresh();
+});
+
+refresh();
+</script>
+</body>
+</html>
