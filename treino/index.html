@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Treino de força em casa: 30 minutos, duas a três vezes por semana, com elásticos. Sete exercícios ilustrados, duas voltas e progressão simples.">
+<meta name="theme-color" content="#DCEBF2">
+<title>Treino em casa · 30 minutos de força</title>
+<style>
+:root { --sky:#DCEBF2; --paper:#F7FBFD; --ink:#1B2A4A; --soft:#465976; --line:#B7CEDA; --green:#226957; --mint:#E3F0EA; --gold:#E8961E; box-sizing:border-box; color-scheme:light; }
+*, *::before, *::after { box-sizing:inherit; }
+html { scroll-padding-top:1.5rem; }
+body { margin:0; background:var(--sky); color:var(--ink); font:1.0625rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+a { color:inherit; text-underline-offset:.2em; }
+a:hover { color:var(--green); }
+a:focus-visible { outline:3px solid var(--green); outline-offset:5px; border-radius:2px; }
+.skip { position:absolute; left:1rem; top:-8rem; background:var(--paper); padding:.7rem 1rem; z-index:2; }
+.skip:focus { top:1rem; }
+.wrap { width:min(1040px,100% - 2.5rem); margin-inline:auto; }
+h1,h2,h3,p { margin-top:0; }
+h1,h2,h3 { line-height:1.15; letter-spacing:-.035em; }
+h1 { font-size:clamp(2.7rem,7.4vw,4.8rem); margin-bottom:1.1rem; max-width:14ch; }
+h2 { font-size:clamp(1.75rem,4vw,2.3rem); margin-bottom:.65rem; }
+h3 { font-size:1.35rem; margin-bottom:0; }
+p { margin-bottom:1rem; }
+.eyebrow { font-size:.875rem; text-transform:uppercase; letter-spacing:.1em; font-weight:750; color:var(--green); margin-bottom:.7rem; }
+.hero { padding:3.4rem 0 1.8rem; }
+.hero .intro { font-size:1.2rem; max-width:55ch; color:var(--soft); }
+.facts { display:flex; flex-wrap:wrap; gap:.55rem; margin:1.4rem 0 1.75rem; }
+.facts span { border:1px solid var(--line); padding:.35rem .8rem; border-radius:5px; font-weight:650; font-size:.9375rem; }
+.plan { display:grid; grid-template-columns:minmax(150px,5fr) minmax(0,22fr) minmax(150px,5fr); gap:.7rem; margin-top:1.7rem; }
+.plan a { display:block; min-width:0; text-decoration:none; background:var(--paper); border-radius:6px; padding:1rem 1.2rem; border-top:4px solid var(--line); }
+.plan .strength { background:var(--ink); color:var(--paper); border-color:var(--gold); }
+.plan strong { display:block; font-size:1.7rem; letter-spacing:-.04em; line-height:1.2; }
+.plan span { display:block; font-size:.9375rem; margin-top:.25rem; }
+nav { display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; margin-top:1.5rem; font-size:.9375rem; }
+section { margin:2.2rem 0; }
+.panel { background:var(--paper); border-radius:8px; padding:1.6rem; border-left:5px solid var(--ink); }
+.section-heading { display:flex; gap:1rem; align-items:baseline; justify-content:space-between; flex-wrap:wrap; }
+.duration { color:var(--green); font-weight:750; white-space:nowrap; }
+.section-intro { max-width:72ch; color:var(--soft); }
+.prep { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem 2rem; }
+.prep h2 { font-size:1.2rem; letter-spacing:-.02em; }
+.prep p { margin-bottom:0; color:var(--soft); }
+.minute-list { list-style:none; padding:0; margin:1.2rem 0 0; }
+.minute-list li { display:grid; grid-template-columns:4.5rem 1fr; gap:.65rem; padding:.65rem 0; border-top:1px solid var(--line); }
+.minute-list strong { color:var(--green); }
+.minute-list small { display:block; color:var(--soft); font-size:.9375rem; }
+.circuit-rules { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin:1.3rem 0; }
+.circuit-rules p { margin:0; }
+.circuit-rules strong { display:block; margin-bottom:.2rem; }
+.circuit-rules span { color:var(--soft); font-size:1rem; }
+.note { padding:1rem 1.2rem; border-left:4px solid var(--gold); background:#FFF6E4; border-radius:0 5px 5px 0; }
+.jump-exercises { display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; font-size:.9375rem; margin:1.5rem 0; }
+.exercise { background:var(--paper); border-radius:8px; margin:1.15rem 0; padding:1.5rem; border-left:5px solid var(--ink); break-inside:avoid; }
+.exercise-top { display:flex; gap:.85rem; align-items:center; padding-bottom:1.15rem; border-bottom:1px solid var(--line); }
+.exercise-order { font-size:1.6rem; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; align-self:flex-start; line-height:1.3; }
+.exercise-top .eyebrow { font-size:.8125rem; margin-bottom:.3rem; letter-spacing:.06em; }
+.reps { margin:0 0 0 auto; padding-left:.8rem; font-size:1rem; font-weight:750; text-align:right; min-width:10rem; }
+.reps span { display:block; font-size:.875rem; font-weight:400; color:var(--soft); }
+.exercise-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:1.8rem; padding-top:1.3rem; align-items:start; }
+figure { margin:0; background:#EAF2F5; padding:.7rem .3rem; border-radius:6px; }
+figure svg { display:block; width:100%; height:auto; overflow:visible; }
+svg .body,svg .far,svg .support,svg .ground,svg .band { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+svg .body { stroke:var(--ink); stroke-width:7; }
+svg .head { fill:var(--paper); stroke:var(--ink); stroke-width:5; }
+svg .band { stroke:var(--green); stroke-width:3.5; }
+svg .ground { stroke:#A0B7C5; stroke-width:2; }
+svg .support { stroke:#71859A; stroke-width:5; }
+svg .far { stroke:#71859A; stroke-width:6; stroke-dasharray:7 6; }
+svg text { fill:var(--soft); font:600 14px system-ui,sans-serif; }
+figcaption { color:var(--soft); text-align:center; font-size:.8125rem; padding:.5rem .35rem 0; }
+.instructions ol { margin:0; padding-left:1.25rem; }
+.instructions li { padding-left:.2rem; margin-bottom:.55rem; font-size:1rem; }
+.instructions li::marker { color:var(--green); font-weight:750; }
+.easier { background:var(--mint); border-radius:5px; padding:.8rem 1rem; font-size:.9375rem; margin:1rem 0 0; }
+.progress { display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; margin:1.3rem 0; }
+.progress > div { border-top:3px solid var(--green); padding-top:.8rem; }
+.progress h3 { font-size:1.1rem; margin-bottom:.5rem; letter-spacing:-.015em; }
+.progress p { font-size:1rem; color:var(--soft); margin:0; }
+footer { padding:.5rem 0 2.5rem; font-size:.875rem; color:var(--soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.7rem 2rem; }
+footer p { margin:0; }
+@media(max-width:760px) {
+ .wrap { width:calc(100% - 2rem); }
+ .hero { padding-top:2.2rem; }
+ .plan { grid-template-columns:1fr 1.25fr 1fr; gap:.45rem; }
+ .plan a { padding:.85rem .65rem; }
+ .plan strong { font-size:1.5rem; }
+ .plan span { font-size:.875rem; }
+ .prep,.circuit-rules,.progress { grid-template-columns:1fr; gap:1.1rem; }
+ .panel,.exercise { padding:1.15rem; }
+ .exercise-top { flex-wrap:wrap; align-items:flex-start; gap:.6rem; }
+ .exercise-top > div { flex:1; min-width:0; }
+ .reps { width:100%; min-width:0; margin:.15rem 0 0; padding-left:0; text-align:left; }
+ .reps span { display:inline; margin-left:.4rem; }
+ .exercise-body { grid-template-columns:1fr; gap:1.1rem; }
+ figure { width:100%; max-width:440px; margin-inline:auto; }
+ h3 { font-size:1.22rem; }
+ .minute-list li { grid-template-columns:3.7rem 1fr; }
+}
+@media(max-width:400px) {
+ .plan { grid-template-columns:1fr; }
+ .plan a { display:flex; align-items:baseline; gap:1rem; }
+ .plan strong { min-width:5rem; }
+ .plan span { margin:0; }
+}
+@media print {
+ body { background:white; font-size:10pt; }
+ .wrap { width:100%; }
+ .hero { padding-top:0; }
+ h1 { font-size:30pt; max-width:none; }
+ nav,.jump-exercises,.skip,.plan,footer a { display:none; }
+ section { margin:1rem 0; }
+ .exercise,.panel { border:1px solid #B7CEDA; padding:1rem; }
+ .exercise-body { grid-template-columns:1fr 1.2fr; }
+ .exercise-top { flex-wrap:nowrap; }
+ .reps { width:auto; margin-left:auto; text-align:right; }
+ .reps span { display:block; }
+ .progress { grid-template-columns:repeat(3,1fr); }
+ a { text-decoration:none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o treino</a>
+<header class="hero wrap">
+<p class="eyebrow">Força · Em casa · Com elásticos</p>
+<h1>Treino de força<br>em casa</h1>
+<p class="intro">30 minutos para trabalhar o corpo todo, com sete exercícios e duas voltas.</p>
+<div class="facts"><span>30 minutos</span><span>2–3 vezes por semana</span><span>2 voltas</span></div>
+<div class="plan" aria-label="Estrutura dos 30 minutos">
+<a href="#aquecimento"><strong>5 min</strong><span>Aquecimento</span></a>
+<a href="#forca" class="strength"><strong>22 min</strong><span>Treino de força</span></a>
+<a href="#retorno"><strong>3 min</strong><span>Retorno à calma</span></a>
+</div>
+<nav aria-label="Nesta página"><a href="#preparar">Antes de começar</a><a href="#forca">Os exercícios</a><a href="#progressao">Como progredir</a></nav>
+</header>
+<main class="wrap" id="conteudo">
+<section class="panel prep" id="preparar" aria-label="Antes de começar">
+<div><h2>Prepara o espaço</h2><p>Um elástico comprido de resistência leve ou média, espaço no chão e uma bancada fixa. Um tapete é opcional.</p></div>
+<div><h2>Encontra a resistência certa</h2><p>Termina cada série a sentir que ainda conseguirias fazer mais 2–3 repetições com boa técnica. Expira na parte de maior esforço e evita prender a respiração.</p></div>
+<div><h2>Confirma os apoios</h2><p>Usa calçado fechado e apoios firmes; este treino não precisa de prender o elástico a uma porta.</p></div>
+<div><h2>O movimento deve ser confortável</h2><p>Reduz a resistência ou a amplitude se não for confortável.</p></div>
+</section>
+<section class="panel" id="aquecimento" aria-labelledby="aquecimento-heading">
+<div class="section-heading"><h2 id="aquecimento-heading">Aquecimento</h2><span class="duration">5 minutos</span></div>
+<p class="section-intro">Um minuto de cada movimento, num ritmo fácil e sem elástico.</p>
+<ul class="minute-list">
+<li><strong>1 min</strong><div>Marcha no lugar<small>Passos leves, mexendo também os braços.</small></div></li>
+<li><strong>1 min</strong><div>Mobilidade dos ombros<small>Roda os ombros e faz círculos pequenos com os braços.</small></div></li>
+<li><strong>1 min</strong><div>Mobilidade da anca<small>Faz círculos suaves com a anca, nos dois sentidos.</small></div></li>
+<li><strong>1 min</strong><div>Agachamentos curtos<small>Desce pouco e mantém os calcanhares no chão.</small></div></li>
+<li><strong>1 min</strong><div>Inclinações a partir da anca<small>Joelhos soltos, anca para trás e costas alinhadas.</small></div></li>
+</ul>
+</section>
+<section id="forca" aria-labelledby="forca-heading">
+<div class="section-heading"><h2 id="forca-heading">O circuito de força</h2><span class="duration">22 minutos · 2 voltas</span></div>
+<p class="section-intro">Faz os sete exercícios por esta ordem e repete. Uma série de cada exercício em cada volta: duas séries no total.</p>
+<div class="circuit-rules">
+<p><strong>90 segundos por exercício</strong><span>Reserva cerca de 45–60 s para as repetições. Descansa e prepara a posição seguinte no tempo que sobra, idealmente 30 s ou mais.</span></p>
+<p><strong>1 minuto entre voltas</strong><span>Uma volta ocupa 10 min 30 s. Duas voltas, mais este intervalo extra, completam os 22 minutos.</span></p>
+<p><strong>Controlo antes de rapidez</strong><span>O tempo é uma referência. Se não couberem todas as repetições, faz menos. Descansa mais sempre que precisares.</span></p>
+</div>
+<p class="note"><strong>Nas primeiras sessões:</strong> começa com uma volta e pratica os movimentos sem resistência.</p>
+<nav class="jump-exercises" aria-label="Ir para um exercício"><a href="#agachamento">Agachamento</a><a href="#remada">Remada</a><a href="#peso-morto">Peso morto</a><a href="#flexoes">Flexões</a><a href="#afundos">Afundos</a><a href="#ombros">Ombros</a><a href="#dead-bug">Dead bug</a></nav>
+<article class="exercise" id="agachamento" aria-labelledby="agachamento-heading">
+<div class="exercise-top"><span class="exercise-order">01</span><div><p class="eyebrow">Pernas e glúteos</p><h3 id="agachamento-heading">Agachamento com elástico</h3></div><p class="reps">12 repetições<span>em cada volta</span></p></div>
+<div class="exercise-body"><figure><svg viewBox="0 0 400 180" role="img" aria-labelledby="agachamento-title agachamento-desc">
+<title id="agachamento-title">Agachamento: de pé e posição de descida</title><desc id="agachamento-desc">Vista de lado. O elástico passa sob os pés e é seguro junto aos ombros. A anca vai para trás e os joelhos dobram, mantendo os calcanhares no chão.</desc>
+<path class="ground" d="M12 157H188 M212 157H388"/>
+<g transform="translate(10 0)"><text x="90" y="19" text-anchor="middle">Início</text><path class="band" d="M88 153L81 66 M95 153L96 66"/><circle class="head" cx="88" cy="39" r="10"/><path class="body" d="M88 54L88 101L91 127L88 151M88 66L109 88L96 66M80 153H105"/></g><g transform="translate(210 0)"><text x="90" y="19" text-anchor="middle">Movimento</text><path class="band" d="M101 153L100 79 M109 153L115 79"/><circle class="head" cx="111" cy="54" r="10"/><path class="body" d="M106 70L72 109L116 119L104 151M103 81L127 100L115 79M96 153H120"/></g>
+</svg><figcaption>Movimento lento e controlado. Verde = elástico.</figcaption></figure>
+<div class="instructions"><ol><li>Pisa o elástico com os pés à largura dos ombros e segura-o junto aos ombros, à frente do corpo.</li><li>Leva a anca para trás e dobra os joelhos, mantendo os calcanhares no chão.</li><li>Empurra o chão para voltar a ficar de pé. Os joelhos acompanham a direção dos pés.</li></ol><p class="easier"><strong>Para começar.</strong> Começa sem elástico e desce só até onde controlas o movimento. Uma cadeira firme pode servir de referência.</p></div></div>
+</article>
+<article class="exercise" id="remada" aria-labelledby="remada-heading">
+<div class="exercise-top"><span class="exercise-order">02</span><div><p class="eyebrow">Costas e braços</p><h3 id="remada-heading">Remada sentada com elástico</h3></div><p class="reps">12 repetições<span>em cada volta</span></p></div>
+<div class="exercise-body"><figure><svg viewBox="0 0 400 180" role="img" aria-labelledby="remada-title remada-desc">
+<title id="remada-title">Remada sentada: braços estendidos e cotovelos para trás</title><desc id="remada-desc">Sentado com costas direitas, joelhos ligeiramente dobrados e elástico a envolver a parte central das solas. Puxar as mãos para as costelas sem inclinar o tronco.</desc>
+<path class="ground" d="M12 157H188 M212 157H388"/>
+<g transform="translate(10 0)"><text x="90" y="19" text-anchor="middle">Início</text><path class="band" d="M151 135L114 92L151 141"/><circle class="head" cx="56" cy="59" r="10"/><path class="body" d="M57 74L60 133L105 125L146 144M59 86L88 94L114 92M146 144L153 132"/></g><g transform="translate(210 0)"><text x="90" y="19" text-anchor="middle">Movimento</text><path class="band" d="M151 135L68 99L151 141"/><circle class="head" cx="56" cy="59" r="10"/><path class="body" d="M57 74L60 133L105 125L146 144M59 86L36 111L68 99M146 144L153 132"/></g>
+</svg><figcaption>Movimento lento e controlado. Verde = elástico.</figcaption></figure>
+<div class="instructions"><ol><li>Senta-te com os joelhos ligeiramente fletidos. Passa o elástico pelo centro das solas, com calçado fechado.</li><li>Mantém o tronco direito e puxa as mãos para as costelas, levando os cotovelos para trás.</li><li>Volta a estender os braços devagar, sem levantar os ombros nem balançar o tronco.</li></ol><p class="easier"><strong>Para começar.</strong> Confirma que o elástico está bem assente nas solas e não pode escorregar em direção ao rosto. Usa pouca resistência.</p></div></div>
+</article>
+<article class="exercise" id="peso-morto" aria-labelledby="peso-morto-heading">
+<div class="exercise-top"><span class="exercise-order">03</span><div><p class="eyebrow">Glúteos e parte de trás das coxas</p><h3 id="peso-morto-heading">Peso morto romeno com elástico</h3></div><p class="reps">12 repetições<span>em cada volta</span></p></div>
+<div class="exercise-body"><figure><svg viewBox="0 0 400 180" role="img" aria-labelledby="peso-morto-title peso-morto-desc">
+<title id="peso-morto-title">Peso morto romeno: de pé e anca para trás</title><desc id="peso-morto-desc">Vista de lado. Pés sobre o elástico, braços compridos. Inclinar o tronco a partir da anca, sem arredondar as costas nem agachar.</desc>
+<path class="ground" d="M12 157H188 M212 157H388"/>
+<g transform="translate(10 0)"><text x="90" y="19" text-anchor="middle">Início</text><path class="band" d="M85 153L102 111 M93 153L109 111"/><circle class="head" cx="86" cy="39" r="10"/><path class="body" d="M86 54L84 104L91 127L87 151M87 65L101 110M80 153H105"/></g><g transform="translate(210 0)"><text x="90" y="19" text-anchor="middle">Movimento</text><path class="band" d="M85 153L127 123 M93 153L133 123"/><circle class="head" cx="144" cy="78" r="10"/><path class="body" d="M130 83L73 106L91 128L87 151M124 88L127 122M80 153H105"/></g>
+</svg><figcaption>Movimento lento e controlado. Verde = elástico.</figcaption></figure>
+<div class="instructions"><ol><li>Pisa o elástico com os dois pés e segura as pontas ou as laterais, com os braços compridos.</li><li>Dobra ligeiramente os joelhos e leva a anca para trás. Inclina o tronco sem arredondar as costas.</li><li>Sobe apertando os glúteos, até ficares de pé. Mantém as mãos perto das pernas.</li></ol><p class="easier"><strong>Para começar.</strong> Primeiro aprende o movimento sem elástico. Desce só até sentires tensão suave na parte de trás das coxas.</p></div></div>
+</article>
+<article class="exercise" id="flexoes" aria-labelledby="flexoes-heading">
+<div class="exercise-top"><span class="exercise-order">04</span><div><p class="eyebrow">Peito, ombros e braços</p><h3 id="flexoes-heading">Flexões inclinadas</h3></div><p class="reps">8–12 repetições<span>em cada volta</span></p></div>
+<div class="exercise-body"><figure><svg viewBox="0 0 400 180" role="img" aria-labelledby="flexoes-title flexoes-desc">
+<title id="flexoes-title">Flexão inclinada: afastado e perto da bancada</title><desc id="flexoes-desc">Mãos numa bancada firme. O corpo fica alinhado da cabeça aos calcanhares. Dobrar os cotovelos para aproximar o peito do apoio e voltar a empurrar.</desc>
+<path class="ground" d="M12 157H188 M212 157H388"/>
+<g transform="translate(10 0)"><text x="90" y="19" text-anchor="middle">Início</text><path class="support" d="M151 84H178M163 85V156"/><circle class="head" cx="125" cy="72" r="10"/><path class="body" d="M113 87L71 121L29 152M112 91L135 90L151 84M23 154H40"/></g><g transform="translate(210 0)"><text x="90" y="19" text-anchor="middle">Movimento</text><path class="support" d="M151 84H178M163 85V156"/><circle class="head" cx="148" cy="91" r="10"/><path class="body" d="M135 105L87 129L29 152M135 106L127 84L151 84M23 154H40"/></g>
+</svg><figcaption>Movimento lento e controlado, sem elástico.</figcaption></figure>
+<div class="instructions"><ol><li>Apoia as mãos numa bancada firme, um pouco mais afastadas do que os ombros. Afasta os pés.</li><li>Mantém o corpo alinhado e dobra os cotovelos para aproximar o peito do apoio.</li><li>Empurra para regressar. Deixa os cotovelos apontar ligeiramente para trás, sem os abrir em cruz.</li></ol><p class="easier"><strong>Para começar.</strong> Faz na parede para facilitar. Um apoio mais baixo torna o exercício mais exigente; tem de ser fixo e estável.</p></div></div>
+</article>
+<article class="exercise" id="afundos" aria-labelledby="afundos-heading">
+<div class="exercise-top"><span class="exercise-order">05</span><div><p class="eyebrow">Pernas, glúteos e equilíbrio</p><h3 id="afundos-heading">Afundos estáticos</h3></div><p class="reps">8 repetições por perna<span>em cada volta</span></p></div>
+<div class="exercise-body"><figure><svg viewBox="0 0 400 180" role="img" aria-labelledby="afundos-title afundos-desc">
+<title id="afundos-title">Afundo estático: posição afastada e descida</title><desc id="afundos-desc">Vista de lado. Um pé à frente e outro atrás, sempre no mesmo lugar. Dobrar ambos os joelhos, descer a anca e regressar, antes de trocar de perna.</desc>
+<path class="ground" d="M12 157H188 M212 157H388"/>
+<g transform="translate(10 0)"><text x="90" y="19" text-anchor="middle">Início</text><circle class="head" cx="87" cy="35" r="10"/><path class="body" d="M87 50L87 98L120 124L130 152M87 98L63 126L42 151M87 64L108 88M35 154H51M123 154H142"/></g><g transform="translate(210 0)"><text x="90" y="19" text-anchor="middle">Movimento</text><circle class="head" cx="87" cy="60" r="10"/><path class="body" d="M87 75L87 118L129 118L130 152M87 118L59 149L42 151M87 89L108 113M35 154H51M123 154H142"/></g>
+</svg><figcaption>Movimento lento e controlado, sem elástico.</figcaption></figure>
+<div class="instructions"><ol><li>Coloca um pé à frente e outro atrás, com alguma distância lateral para manter o equilíbrio.</li><li>Dobra os dois joelhos e desce a anca, mantendo o calcanhar da frente apoiado.</li><li>Sobe sem mudar os pés de sítio. Faz todas as repetições e depois troca de perna.</li></ol><p class="easier"><strong>Para começar.</strong> Sem elástico. Apoia uma mão numa cadeira firme encostada à parede e reduz a profundidade se precisares.</p></div></div>
+</article>
+<article class="exercise" id="ombros" aria-labelledby="ombros-heading">
+<div class="exercise-top"><span class="exercise-order">06</span><div><p class="eyebrow">Ombros e braços</p><h3 id="ombros-heading">Press de ombros com elástico</h3></div><p class="reps">10–12 repetições<span>em cada volta</span></p></div>
+<div class="exercise-body"><figure><svg viewBox="0 0 400 180" role="img" aria-labelledby="ombros-title ombros-desc">
+<title id="ombros-title">Press de ombros: mãos aos ombros e braços elevados</title><desc id="ombros-desc">Vista de frente. Um único elástico comprido passa sob os dois pés, com uma ponta ou um lado do laço em cada mão. Elevar as mãos acima da cabeça sem arquear a região lombar.</desc>
+<path class="ground" d="M12 157H188 M212 157H388"/>
+<g transform="translate(10 0)"><text x="90" y="19" text-anchor="middle">Início</text><path class="band" d="M48 67L65 154H115L132 67"/><circle class="head" cx="90" cy="60" r="10"/><path class="body" d="M90 75V111M90 111L65 151M90 111L115 151M90 81L49 97L48 67M90 81L131 97L132 67M57 154H73M107 154H123"/></g><g transform="translate(210 0)"><text x="90" y="19" text-anchor="middle">Movimento</text><path class="band" d="M64 32L65 154H115L116 32"/><circle class="head" cx="90" cy="60" r="10"/><path class="body" d="M90 75V111M90 111L65 151M90 111L115 151M90 81L65 57L64 32M90 81L115 57L116 32M57 154H73M107 154H123"/></g>
+</svg><figcaption>Movimento lento e controlado. Verde = elástico.</figcaption></figure>
+<div class="instructions"><ol><li>Usa um único elástico comprido e leve. Pisa-o com os dois pés e segura uma ponta (ou um lado do laço) em cada mão, à altura dos ombros.</li><li>Mantém o abdómen firme e empurra as mãos para cima, numa amplitude confortável.</li><li>Baixa devagar até aos ombros, sem arquear as costas nem encolher os ombros.</li></ol><p class="easier"><strong>Para começar.</strong> Escolhe um elástico comprido e leve. Se não consegues elevar os braços com controlo, reduz a resistência ou a amplitude.</p></div></div>
+</article>
+<article class="exercise" id="dead-bug" aria-labelledby="dead-bug-heading">
+<div class="exercise-top"><span class="exercise-order">07</span><div><p class="eyebrow">Abdómen e estabilidade</p><h3 id="dead-bug-heading">Dead bug</h3></div><p class="reps">6–8 repetições por lado<span>em cada volta</span></p></div>
+<div class="exercise-body"><figure><svg viewBox="0 0 400 180" role="img" aria-labelledby="dead-bug-title dead-bug-desc">
+<title id="dead-bug-title">Dead bug: posição inicial e extensão de membros opostos</title><desc id="dead-bug-desc">Deitado de costas, braços ao alto e joelhos sobre as ancas a noventa graus. Estender um braço para trás e a perna oposta para a frente, sem arquear as costas. Alternar os lados.</desc>
+<path class="ground" d="M12 157H188 M212 157H388"/>
+<g transform="translate(10 0)"><text x="90" y="19" text-anchor="middle">Início</text><circle class="head" cx="32" cy="139" r="10"/><path class="body" d="M48 144H99M58 140L59 91M66 140L68 93M97 142L97 105L132 105M105 142L109 113L142 113"/></g><g transform="translate(210 0)"><text x="90" y="19" text-anchor="middle">Movimento</text><path class="far" d="M63 140L64 91M102 142L103 106L140 106"/><circle class="head" cx="32" cy="139" r="10"/><path class="body" d="M48 144H99M56 141L23 132L5 126M99 142L131 144L168 149"/></g>
+</svg><figcaption>Tracejado = braço e perna que ficam na posição inicial.</figcaption></figure>
+<div class="instructions"><ol><li>Deita-te de costas, com os braços ao alto e os joelhos sobre as ancas, dobrados a cerca de 90°.</li><li>Estende devagar um braço para trás e a perna oposta para a frente, sem arquear a região lombar.</li><li>Regressa ao início e alterna os lados. Expira ao estender; cada extensão conta como uma repetição desse lado.</li></ol><p class="easier"><strong>Para começar.</strong> Começa com 4–6 por lado. Para facilitar, deixa os braços quietos e toca no chão com um calcanhar de cada vez.</p></div></div>
+</article>
+<p class="note"><strong>Terminaste a primeira volta?</strong> Descansa mais 1 minuto e volta ao <a href="#agachamento">agachamento</a>. Depois da segunda volta, passa ao retorno à calma.</p>
+</section>
+<section class="panel" id="retorno" aria-labelledby="retorno-heading">
+<div class="section-heading"><h2 id="retorno-heading">Retorno à calma</h2><span class="duration">3 minutos</span></div>
+<p class="section-intro">Sem forçar os alongamentos e sem insistir em posições dolorosas.</p>
+<ul class="minute-list">
+<li><strong>1 min</strong><div>Marcha lenta e respiração tranquila<small>Reduz o ritmo gradualmente e solta os braços.</small></div></li>
+<li><strong>1 min</strong><div>Alongamento suave dos gémeos<small>Mãos na parede, um pé atrás e calcanhar no chão. 30 s de cada lado.</small></div></li>
+<li><strong>1 min</strong><div>Alongamento dos ombros<small>Cruza o braço direito à frente do peito, apontando a mão para a esquerda, com o cotovelo quase estendido. Com a mão esquerda, segura a parte de cima do braço direito, acima do cotovelo, e aproxima-o suavemente do peito. Mantém os ombros em baixo e não pressiones o cotovelo. Segura 30 s e troca de lado.</small></div></li>
+</ul>
+</section>
+<section class="panel" id="progressao" aria-labelledby="progressao-heading">
+<h2 id="progressao-heading">Progressão</h2>
+<p class="section-intro">Mantém os mesmos exercícios durante as primeiras semanas. Deixa pelo menos um dia de descanso entre sessões de força.</p>
+<div class="progress">
+<div><h3>Semanas 1–2 · Aprender</h3><p>Treina 2 vezes por semana. Começa com uma volta, elástico leve e menos repetições se necessário. Aprende primeiro a posição e o controlo.</p></div>
+<div><h3>Semanas 3–4 · Consolidar</h3><p>Procura completar as duas voltas, 2 vezes por semana. Aproxima-te das repetições indicadas, mantendo o movimento confortável.</p></div>
+<div><h3>A partir da semana 5 · Ajustar</h3><p>Mantém 2 sessões ou acrescenta uma terceira se recuperares bem. Quando as duas séries forem fáceis em duas sessões seguidas, sobe ligeiramente a resistência e reduz as repetições.</p></div>
+</div>
+<p>Aumenta primeiro as repetições até ao valor indicado; depois, a resistência. Nas flexões, baixa gradualmente o apoio. Mantém as duas voltas e a duração aproximada de 30 minutos.</p>
+</section>
+</main>
+<footer class="wrap"><p>Referências: <a href="https://www.nhs.uk/live-well/exercise/strength-exercises/">exercícios de força · NHS</a> · <a href="https://www.orthoinfo.org/bodypart/shoulder/rotator-cuff-and-shoulder-conditioning-program/">alongamento dos ombros · AAOS</a></p><p><a href="#conteudo">Voltar ao início do treino</a></p></footer>
+</body>
+</html>
